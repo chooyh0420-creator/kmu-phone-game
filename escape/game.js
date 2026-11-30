@@ -103,10 +103,11 @@ const ROOMS=[
  lock:{type:'num',n:4,ans:'9132',title:'피아노 의자 속 상자',sub:'「악보의 음을 건반 스티커 숫자로」'},
  hints:['악보 음표의 위치를 벽의 계이름 표와 비교해 계이름을 알아내세요. (첫 음은 둘째 줄 위)','악보는 <b>솔 · 미 · 도 · 라</b>예요. 이제 피아노 건반의 스티커 숫자로 바꿔 보세요.','솔=9, 미=1, 도=3, 라=2 → 정답은 <b>9 1 3 2</b> 예요.'],
  tip:'신청은 <b>한국장학재단 누리집(www.kosaf.go.kr)</b>이나 <b>모바일 앱</b>에서 할 수 있어.'},
-{id:'cafe',name:'학생식당',bld:'학생식당',photo:'kmu_plaza',img:null,desc:'영업이 끝난 학생식당. 가격표가 찢겨 나가 있다.',
- tmp:{menu:[8,10,40,40],rc:[14,52,36,80],note:[44,56,58,76],safe:[68,46,90,86]},
+{id:'cafe',name:'학생식당',bld:'학생식당',photo:'kmu_plaza',img:'img/cafe.jpg',desc:'영업이 끝난 학생식당. 창밖으로 익숙한 광장이 보인다. 메뉴판의 가격표가 찢겨 나가 있다.',
+ hs:{menu:[1,2,35,31],win:[40,8,86,47],rc:[54,63,66.5,70.5],note:[67,63,74.5,70],safe:[76,74,93,98]},
  objs:{
   menu:{t:'메뉴판',ic:'🍽️',z:()=>`<div class="scr dk" style="text-align:center"><b style="color:#fde68a;font-size:22px">오늘의 분식</b><div class="mn"><span>🍜 라면</span><span>🍙 주먹밥</span><span>🍢 어묵</span></div><p>가격표가 전부 찢겨 나갔다…</p></div>`},
+  win:{t:'창밖 — 광장',ic:'🌃',z:()=>photo('../img/kmu_plaza.jpg','식당 창밖으로 곡선 발코니 건물과 광장이 보인다. 낮에는 학생들로 붐비는 곳인데, 지금은 가로등만 켜져 있다.')},
   rc:{t:'계산대의 영수증',ic:'🧾',z:()=>`<div class="rcs">${[['🍜 라면','🍙 주먹밥','5,500'],['🍙 주먹밥','🍢 어묵','6,500'],['🍜 라면','🍢 어묵','6,000']].map((r,i)=>`<div class="rc" style="transform:rotate(${-4+i*4}deg)"><b>계명 학생식당</b><small>영수증 #${1027+i}</small><div>${r[0]}</div><div>${r[1]}</div><div class="sum">합계 <b>${r[2]}원</b></div></div>`).join('')}</div>`},
   note:{t:'계산대 위 쪽지',ic:'📝',z:()=>note(`<b>금고 비밀번호</b><div class="eq">🍙 + 🍜 × 2 − 🍢</div><small>(답은 원 단위 숫자 네 자리)</small><div class="sig">— K</div>`)},
   safe:{t:'식당 금고',lock:1}},
