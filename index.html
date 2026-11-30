@@ -3941,6 +3941,10 @@ const CARD5=`<button class="pst c5card" data-act="start5"><div class="art" style
 {const _hh=handleHash;handleHash=function(){if((location.hash||'')==='#case5'){A.start5();return true}return _hh()}}
 {const _ra=renderAdmin;renderAdmin=function(){_ra();const p=$$('.story p').find(x=>x.textContent.includes('사건별 폰 비밀번호'));if(p)p.insertAdjacentHTML('beforeend','<br>사건5 「찢어진 포스터」 정답: 627 · 민준+서연 · 112 · 1441 · 9132 · 4500 · 0740 · GOXO → 마지막 <b style="color:#fff">0107</b>')}}
 
+/* 「찢어진 포스터」는 전용 PC·가로 화면 페이지(/escape/)로 이동 */
+A.start5=()=>{location.href='escape/'};
+{const _rm=renderMenu;renderMenu=function(){_rm();const c=$('.pst[data-act=start5]');if(!c)return;const p=c.querySelector('.tx p');if(p)p.innerHTML='캠퍼스 8곳에 숨겨진 포스터 조각.<br>💻 PC·가로 화면 전용 방탈출!';const t=c.querySelector('.tg');if(t&&!t.dataset.e){t.dataset.e=1;t.insertAdjacentHTML('afterbegin','<span>💻 PC</span>')}const ct=c.querySelector('.cont');ct&&ct.remove()}}
+
 /* ===== v6: iOS 액션 시트는 텍스트만 — 앞머리 이모티콘 제거 ===== */
 const _asV6=actionSheet;
 actionSheet=function(t,items){return _asV6(t,(items||[]).map(i=>({...i,t:String(i.t).replace(/^(?:\p{Extended_Pictographic}|[←-⇿⌀-⏿■-◿️‍])+\s*/u,'')})))};
