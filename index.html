@@ -3942,7 +3942,7 @@ const CARD5=`<button class="pst c5card" data-act="start5"><div class="art" style
  const s=store.get(ST5);const card=$('.pst[data-act=start5]');if(card&&s&&!s.done&&s.have&&s.have.length)card.insertAdjacentHTML('beforeend',`<span class="cont">▶ 이어하기 ${s.have.length}/8</span>`);
  const ch=$('.chips');if(ch)ch.innerHTML='<span class="on">전체</span><span>공포</span><span>방탈출</span><span>장학</span>'}}
 {const _hh=handleHash;handleHash=function(){if((location.hash||'')==='#case5'){A.start5();return true}return _hh()}}
-{const _ra=renderAdmin;renderAdmin=function(){_ra();const p=$$('.story p').find(x=>x.textContent.includes('사건별 폰 비밀번호'));if(p)p.insertAdjacentHTML('beforeend','<br>사건5 「찢어진 포스터」 정답: 627 · 민준+서연 · 112 · 1441 · 3984 · 4500 · 0740 · GNXNXL(후투티) → 마지막 <b style="color:#fff">0107</b>')}}
+{const _ra=renderAdmin;renderAdmin=function(){_ra();const p=$$('.story p').find(x=>x.textContent.includes('사건별 폰 비밀번호'));if(p)p.insertAdjacentHTML('beforeend','<br>사건5 「찢어진 포스터」 정답: 627 · 민준+서연 · 112 · 1441 · 4382 · 4500 · 0740 · GNXNXL(후투티) → 마지막 <b style="color:#fff">0107</b>')}}
 
 /* 「찢어진 포스터」는 전용 PC·가로 화면 페이지(/escape/)로 이동 */
 A.start5=()=>{location.href='escape/'};
