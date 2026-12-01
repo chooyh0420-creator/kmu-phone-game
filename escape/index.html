@@ -125,6 +125,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .rcs{display:flex;gap:20px;justify-content:center;padding:10px}.rc{width:220px;background:#fff;color:#111;padding:16px 18px;font-size:17px;line-height:1.6;box-shadow:0 8px 18px rgba(0,0,0,.45);font-family:ui-monospace,Consolas,monospace}
 .rc b{display:block}.rc small{color:#6b7280}.rc .sum{border-top:1px dashed #9ca3af;margin-top:8px;padding-top:8px;text-align:right}
 .eq{font-size:46px;text-align:center;margin:20px 0 10px}
+/* 계명의 상징 / 조류도감 */
+.sym{background:#2a1d12;border:12px solid #6b4a2f;border-radius:6px;padding:20px 22px;box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
+.symh{text-align:center;font-size:22px;font-weight:800;color:#fde68a;letter-spacing:.3em;margin-bottom:14px}
+.symg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.symg figure{background:#f4ecd8;border-radius:4px;padding:8px;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.symg img{display:block;width:100%;aspect-ratio:1.2;object-fit:cover;border-radius:2px}.symg figcaption{text-align:center;color:#2c2416;padding-top:8px}.symg small{display:block;font-size:13px;color:#7c2d12;font-weight:700}.symg b{font-size:18px}
+.symg .miss b{font-size:14px;color:#9ca3af;font-weight:600;font-style:italic}.sym>p{text-align:center;color:#d6c7a8;font-size:16px;margin-top:14px}
+.paper.bk .bkl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.paper.bk h4{font-size:21px;color:#7c2d12;margin-bottom:4px}.paper.bk .bkl p{font-size:17px;line-height:1.55}.paper.bk .bkl>div{border-top:2px solid rgba(124,45,18,.25);padding-top:10px}
+.dials.alpha .dv{width:64px}.dials.alpha .dw>button{width:64px}
 /* 자물쇠 */
 .lock{position:relative;width:640px;animation:lk .35s cubic-bezier(.2,.9,.3,1.2)}@keyframes lk{from{transform:scale(.85);opacity:0}}
 .shackle{width:260px;height:150px;margin:0 auto -40px;border:30px solid #b8bec8;border-bottom:0;border-radius:130px 130px 0 0;background:transparent;box-shadow:inset 0 6px 10px rgba(255,255,255,.4);transition:transform .5s}
@@ -185,5 +193,5 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <body>
 <div id="stage"><div id="view"></div><div id="hud"></div><div id="inv"></div><div id="ov"></div></div>
 <div id="rot"><div class="ph">📱</div><b>휴대폰을 가로로 돌려 주세요</b><p>「찢어진 포스터」는 가로 화면에 맞춰 만들어졌어요.<br>PC에서 플레이하면 가장 좋아요.</p><button id="rotGo">그냥 세로로 할게요</button></div>
-<script src="game.js?v=4"></script>
+<script src="game.js?v=5"></script>
 </body></html>

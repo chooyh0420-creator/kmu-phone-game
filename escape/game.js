@@ -126,16 +126,26 @@ const ROOMS=[
  lock:{type:'num',n:4,ans:'0740',title:'사물함 B-07',sub:'시 시 · 분 분',sep:2,sepc:':'},
  hints:['거울에 비친 시계는 <b>좌우가 뒤집혀</b> 보여요. 바늘이 가리키는 방향도 반대예요.','거울 속 4시 50분은 실제로 <b>7시 10분</b>이에요. (12:00 − 4:50)','7시 10분의 30분 뒤 = 7시 40분. 정답은 <b>0 7 4 0</b> 이에요.'],
  tip:'헷갈리는 건 <b>한국장학재단 상담센터 1599-2000</b>에 물어보면 돼.'},
-{id:'club',name:'동아리방',bld:'학생회관',photo:'kmu_ivy',img:'img/club.jpg',desc:'불 켜진 동아리방. 창밖으로 담쟁이 건물이 보인다. 컴퓨터가 잠겨 있다.',
- hs:{win:[3,2,24,52],frame:[74,11,95,40],pc:[30,38,53,64],kb:[28,66,52,74]},
+{id:'club',name:'동아리방',bld:'학생회관',photo:'kmu_ivy',img:'img/club.jpg',desc:'불 켜진 동아리방. 창밖으로 담쟁이 건물이 보인다. 벽에는 「계명의 상징」 액자, 책상 위엔 펼쳐진 조류도감.',
+ hs:{win:[0,0,22,42],frame:[67,5,91.5,49],pc:[20,40,46,68],kb:[16,72.5,44,80.5],book:[40.5,72,75,94]},
  objs:{
   win:{t:'창밖 — 담쟁이 건물',ic:'🌿',z:()=>photo('../img/kmu_ivy.jpg','창밖으로 담쟁이로 뒤덮인 빨간 벽돌 건물이 보인다. 동아리방 창문 너머의 익숙한 풍경.')},
-  frame:{t:'벽의 액자',ic:'🖼️',z:()=>photo('../img/kmu_haetae.jpg','액자 아래 이름표: <b>「우리 학교 수호신」</b><br>성서캠퍼스를 지키는 돌 조각상이다.')},
+  frame:{t:'「계명의 상징」 액자',ic:'🖼️',z:()=>`<div class="sym"><div class="symh">계명의 상징</div><div class="symg">
+   <figure><img src="img/sym_ginkgo.jpg" alt=""><figcaption><small>교목 校木</small><b>은행나무</b></figcaption></figure>
+   <figure><img src="img/sym_flower.jpg" alt=""><figcaption><small>교화 校花</small><b>이팝나무 꽃</b></figcaption></figure>
+   <figure><img src="img/sym_stone.jpg" alt=""><figcaption><small>교석 校石</small><b>청금석</b></figcaption></figure>
+   <figure class="miss"><img src="img/sym_bird.jpg" alt=""><figcaption><small>교조 校鳥</small><b>이름표가 떨어져 나갔다</b></figcaption></figure></div>
+   <p>네 칸 중 새 사진 아래의 이름표만 떨어져 나가 있다.</p></div>`},
+  book:{t:'펼쳐진 조류도감',ic:'📗',z:()=>`<div class="paper bk"><b>우리 주변의 새 — 조류도감</b><div class="bkl">
+   <div><h4>까치</h4><p>머리와 등은 검은색, 배는 흰색. 꼬리가 길고 윤기 나는 검푸른 깃을 가졌다.</p></div>
+   <div><h4>물총새</h4><p>등은 파란색, 배는 주황색. 몸이 작고 부리가 크며 물가에서 물고기를 잡는다.</p></div>
+   <div><h4>후투티</h4><p>머리에 <b>부채처럼 펼쳐지는 주황색 깃</b>이 있다. 날개에는 <b>검은색과 흰색 줄무늬</b>, 부리는 가늘고 길게 휘었다.</p></div>
+   <div><h4>원앙</h4><p>수컷은 주황색 부채꼴 날개깃과 화려한 얼굴 무늬를 가졌다. 주로 물 위에서 지낸다.</p></div></div></div>`},
   kb:{t:'키보드',ic:'⌨️',z:keyboard},
   pc:{t:'동아리 PC',lock:1}},
- lock:{type:'alpha',n:4,ans:'GOXO',title:'동아리 PC 로그인',sub:'비밀번호: 우리 학교 수호신 이름 (2글자)<br><span style="color:#b45309">⚠ 포스트잇: 「한/영 키 고장 — 영어로만 입력됨」</span>'},
- hints:['벽에 걸린 사진 속 <b>수호신의 이름</b>부터 알아내세요. (두 글자)','「해태」를 <b>한/영 키가 영어인 상태</b>로 친다면? 키보드에서 ㅎ·ㅐ·ㅌ 자리를 찾아보세요.','ㅎ=G, ㅐ=O, ㅌ=X, ㅐ=O → 정답은 <b>G O X O</b> 예요.'],
- tip:'신청하고 2~3일 뒤엔 누리집·앱에서 <b>제출해야 할 서류</b>가 있는지 꼭 확인해.'}
+ lock:{type:'alpha',n:6,ans:'GNXNXL',title:'동아리 PC 로그인',sub:'비밀번호: 우리 학교 <b>교조(校鳥)</b>의 이름 (3글자)<br><span style="color:#7c2d12">⚠ 포스트잇: 「한/영 키 고장 — 영어로만 입력됨」</span>'},
+ hints:['벽의 「계명의 상징」 액자에서 이름표가 없는 칸은 <b>교조(새)</b>예요. 사진 속 새를 책상 위 조류도감에서 찾아보세요.','주황색 부채 깃 + 흑백 줄무늬 날개 = <b>후투티</b>! 이제 한/영 키가 영어인 상태로 「후투티」를 쳐 보세요. (키보드 참고)','ㅎ=G, ㅜ=N, ㅌ=X, ㅜ=N, ㅌ=X, ㅣ=L → 정답은 <b>G N X N X L</b> 이에요.'],
+ tip:'후투티·은행나무·이팝나무 꽃·청금석 — 우리 학교 상징처럼, <b>1차 신청 마감일</b>도 꼭 기억해 두자. 신청하고 2~3일 뒤엔 누리집·앱에서 <b>제출할 서류</b>가 있는지도 확인!'}
 ];
 const FINAL={img:'img/board.jpg',cork:[43.6,20.2,56.4,53.5],lock:[45,66,53.5,82],
  lk:{type:'num',n:4,ans:'0107',title:'게시판 마지막 자물쇠',sub:'2027학년도 1학기 국가장학금 1차 신청 마감일 (월월 · 일일)',sep:2,sepc:'·'}};
