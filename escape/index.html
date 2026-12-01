@@ -36,8 +36,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .tc h1{font-size:110px;font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:14px 0 12px;text-shadow:0 8px 40px rgba(0,0,0,.7)}
 .tc>p{font-size:23px;color:#d1d5db;margin-bottom:42px}
 .tb2{display:flex;gap:12px;flex-wrap:wrap}.tf{margin-top:30px;color:#9ca3af;font-size:15px}
-.tl{position:absolute;right:90px;top:60%;width:250px;transform:translateY(-50%) rotate(8deg);filter:drop-shadow(0 30px 50px rgba(0,0,0,.8))}
-.tl img{width:100%;display:block;clip-path:polygon(0 0,100% 0,100% 38%,86% 41%,92% 46%,70% 49%,78% 55%,52% 53%,48% 60%,30% 56%,22% 62%,8% 57%,0 60%);filter:brightness(.92)}
+.tl{position:absolute;right:150px;top:470px;width:420px;height:380px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.85));animation:tlf 6s ease-in-out infinite}@keyframes tlf{50%{transform:translateY(-10px)}}
 /* 쪽지/편지 */
 .dim{position:absolute;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:fi .25s ease}
 @keyframes fi{from{opacity:0}}
@@ -161,6 +160,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 /* 게시판(최종) */
 .fpz{position:absolute;filter:drop-shadow(0 10px 18px rgba(0,0,0,.7));transition:filter .8s}.fpz .bd>g{transform-box:fill-box}
 .fpz.glow{filter:drop-shadow(0 0 30px rgba(251,191,36,.7))}
+.fpz{position:absolute}.fpr{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity 1.2s ease,transform 1.2s ease}.fpz.rev .fpr{opacity:1;transform:none}
+.flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#fff 0,rgba(255,250,230,.6) 25%,transparent 60%);opacity:0;pointer-events:none}
+.gpq{color:#e5e7eb;font-size:17px;margin:2px 0 12px}
 /* 엔딩 */
 .endv{position:absolute;inset:0}.el{position:absolute;left:110px;top:90px;width:470px;filter:drop-shadow(0 0 40px rgba(251,191,36,.45))}
 .er{position:absolute;left:660px;top:56px;width:860px;height:800px;overflow-y:auto;padding-right:10px}
@@ -187,5 +189,5 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <body>
 <div id="stage"><div id="view"></div><div id="hud"></div><div id="inv"></div><div id="ov"></div></div>
 <div id="rot"><div class="ph">📱</div><b>휴대폰을 가로로 돌려 주세요</b><p>「찢어진 포스터」는 가로 화면에 맞춰 만들어졌어요.<br>PC에서 플레이하면 가장 좋아요.</p><button id="rotGo">그냥 세로로 할게요</button></div>
-<script src="game.js?v=7"></script>
+<script src="game.js?v=8"></script>
 </body></html>

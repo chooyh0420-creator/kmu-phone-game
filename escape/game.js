@@ -32,11 +32,15 @@ function jE(x0,y0,x1,y1,s){if(!s)return `L${x1.toFixed(1)},${y1.toFixed(1)}`;con
  return `L${P(-.16,0)}C${P(-.10,0)} ${P(-.08,.06)} ${P(-.12,.11)}C${P(-.18,.20)} ${P(-.08,.25)} ${P(0,.25)}C${P(.08,.25)} ${P(.18,.20)} ${P(.12,.11)}C${P(.08,.06)} ${P(.10,0)} ${P(.16,0)}L${x1.toFixed(1)},${y1.toFixed(1)}`}
 function jP(i){const r=i>>1,c=i&1,w=PZ.W/2,h=PZ.H/4,x=c*w,y=r*h;const t=r?-EH[r-1][c]:0,rt=c?0:EV[r],b=r<3?EH[r][c]:0,lf=c?-EV[r]:0;
  return `M${x},${y}`+jE(x,y,x+w,y,t)+jE(x+w,y,x+w,y+h,rt)+jE(x+w,y+h,x,y+h,b)+jE(x,y+h,x,y,lf)+'Z'}
-function boardSVG(have,k,o={}){const ids=[0,1,2,3,4,5,6,7];
- return `<svg class="bd" viewBox="-12 -12 924 1321">${o.bg===false?'':'<rect x="-12" y="-12" width="924" height="1321" rx="14" fill="rgba(0,0,0,.25)"/>'}<defs>${ids.map(i=>`<clipPath id="${k}${i}"><path d="${jP(i)}"/></clipPath>`).join('')}</defs>
- ${ids.map(i=>have.includes(i)?`<g class="${o.anim===i?'pin':''}"><image href="${PZ.img}" width="900" height="1297" clip-path="url(#${k}${i})"/><path d="${jP(i)}" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="3"/></g>`
+const WDEF=k=>`<linearGradient id="${k}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f3f1ec"/><stop offset="1" stop-color="#dedad1"/></linearGradient>`;
+/* 조각: 모으는 동안은 하얀 빈 조각, 8개를 다 모으면(reveal) 포스터 그림 */
+function boardSVG(have,k,o={}){const ids=[0,1,2,3,4,5,6,7],rv=!!o.reveal;
+ return `<svg class="bd" viewBox="-12 -12 924 1321">${o.bg===false?'':'<rect x="-12" y="-12" width="924" height="1321" rx="14" fill="rgba(0,0,0,.25)"/>'}<defs>${WDEF(k)}${rv?ids.map(i=>`<clipPath id="${k}${i}"><path d="${jP(i)}"/></clipPath>`).join(''):''}</defs>
+ ${ids.map(i=>have.includes(i)?(rv?`<g><image href="${PZ.img}" width="900" height="1297" clip-path="url(#${k}${i})"/><path d="${jP(i)}" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="3"/></g>`
+   :`<g class="wp"><path d="${jP(i)}" fill="url(#${k}w)" stroke="rgba(60,50,30,.28)" stroke-width="3"/><text x="${(i&1)*450+225}" y="${(i>>1)*324+200}" text-anchor="middle" font-size="110" font-weight="800" fill="rgba(120,110,90,.16)">?</text></g>`)
   :`<path d="${jP(i)}" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.3)" stroke-width="3" stroke-dasharray="14 10"/><text x="${(i&1)*450+225}" y="${(i>>1)*324+185}" text-anchor="middle" font-size="70" font-weight="800" fill="rgba(255,255,255,.22)">${i+1}</text>`).join('')}</svg>`}
-function pieceSVG(i,k){const r=i>>1,c=i&1;return `<svg class="pc" viewBox="${c*450-90} ${r*324.25-90} 630 504.25"><defs><clipPath id="${k}"><path d="${jP(i)}"/></clipPath></defs><image href="${PZ.img}" width="900" height="1297" clip-path="url(#${k})"/><path d="${jP(i)}" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="4"/></svg>`}
+function pieceSVG(i,k,rv=false){const r=i>>1,c=i&1;return `<svg class="pc" viewBox="${c*450-90} ${r*324.25-90} 630 504.25"><defs>${WDEF(k)}<clipPath id="${k}"><path d="${jP(i)}"/></clipPath></defs>${rv?`<image href="${PZ.img}" width="900" height="1297" clip-path="url(#${k})"/><path d="${jP(i)}" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="4"/>`
+ :`<path d="${jP(i)}" fill="url(#${k}w)" stroke="rgba(60,50,30,.3)" stroke-width="4"/><text x="${c*450+225}" y="${r*324.25+205}" text-anchor="middle" font-size="120" font-weight="800" fill="rgba(120,110,90,.18)">?</text>`}</svg>`}
 
 /* ---------- 단서 화면들 ---------- */
 const note=(h,cls='')=>`<div class="paper ${cls}">${h}</div>`;
@@ -116,12 +120,12 @@ const ROOMS=[
  lock:{type:'num',n:4,ans:'4500',title:'매점 금고',sub:'🍙 + 🍜 × 2 − 🍢'},
  hints:['영수증 세 장을 모두 더하면 세 메뉴를 <b>두 번씩</b> 산 값이에요. 그러면 한 번씩 산 값은?','라면 2,500원 · 주먹밥 3,000원 · 어묵 3,500원. 그리고 <b>곱셈을 먼저</b> 계산하는 것 잊지 마세요!','3,000 + 2,500×2 − 3,500 = 4,500. 정답은 <b>4 5 0 0</b> 이에요.'],
  tip:'<b>마감이 지나면</b> 국가장학금 신청은 아예 불가능해. 꼭 기간 안에!'},
-{id:'adams',name:'아담스관 라운지',bld:'아담스관',photo:'kmu_adamscollege',img:'img/lounge.jpg',desc:'아담스관 라운지. 창밖으로 유리 계단탑이 빛난다. 이 방엔 시계가 거울 속에만 보인다.',
+{id:'adams',name:'동영관 라운지',bld:'동영관',photo:'kmu_adamscollege',img:'img/lounge.jpg',desc:'동영관 라운지. 창밖으로 유리 계단탑이 빛난다. 이 방엔 시계가 거울 속에만 보인다.',
  hs:{win:[3,5,29,78],mirror:[43,3,62,53],note:[48.5,66,58,75],locker:[79,20,99,85]},
  objs:{
   mirror:{t:'라운지의 거울',ic:'🪞',z:mirrorClock},
   note:{t:'소파 위 쪽지',ic:'📝',z:()=>note(`<b>이 방의 시계는 거울 속에만 있다.</b><br>보이는 대로 믿지 마라.<br><br>사물함 비밀번호 = <b>진짜 시각의 30분 뒤</b><br><small>(시시분분 네 자리 · 예: 9시 5분 → 0905)</small><div class="sig">— K</div>`)},
-  win:{t:'창밖',ic:'🌃',z:()=>photo('../img/kmu_adamscollege.jpg','창밖으로 아담스관이 보인다. 라운지 이용 시간은 23시까지.')},
+  win:{t:'창밖 — 동영관',ic:'🌃',z:()=>photo('../img/kmu_adamscollege.jpg','창밖으로 동영관의 유리 계단탑이 보인다. 라운지 이용 시간은 23시까지.')},
   locker:{t:'사물함 B-07',lock:1}},
  lock:{type:'num',n:4,ans:'0740',title:'사물함 B-07',sub:'시 시 · 분 분',sep:2,sepc:':'},
  hints:['거울에 비친 시계는 <b>좌우가 뒤집혀</b> 보여요. 바늘이 가리키는 방향도 반대예요.','거울 속 4시 50분은 실제로 <b>7시 10분</b>이에요. (12:00 − 4:50)','7시 10분의 30분 뒤 = 7시 40분. 정답은 <b>0 7 4 0</b> 이에요.'],
@@ -170,7 +174,7 @@ function title(){hud.innerHTML='';inv.innerHTML='';const s=store.get(SAVE),can=s
  <div class="tc"><small>KEIMYUNG UNIVERSITY · CAMPUS ESCAPE</small><h1>찢어진 포스터</h1><p>캠퍼스 여덟 곳에 숨겨진 포스터 조각을 찾아라</p>
  <div class="tb2">${can?`<button class="btn gold" data-a="cont">▶ 이어하기 <span>🧩 ${s.have.length}/8 · ${fmt(s.playS)}</span></button><button class="btn" data-a="new">처음부터</button>`:`<button class="btn gold" data-a="new">▶ 시작하기</button>`}<button class="btn" data-a="rank">🏆 랭킹</button></div>
  <div class="tf">🎧 소리를 켜고 플레이하면 더 몰입돼요 · 가로 화면 권장</div></div>
- <div class="tl"><img src="${PZ.img}" alt=""></div></div>`}
+ <div class="tl">${[[5,0,-14,0],[2,150,60,12],[6,40,250,-6]].map(([i,x,y,r])=>`<div style="position:absolute;left:${x}px;top:${y}px;width:230px;transform:rotate(${r}deg)">${pieceSVG(i,'tt'+i)}</div>`).join('')}</div></div>`}
 function story(){ov.innerHTML=`<div class="dim st"><div class="letter"><small>게시판에 꽂혀 있던 쪽지</small><p>11월 27일 금요일 밤 9시.<br>학생회관 게시판에 붙어 있던 <b>국가장학금 포스터</b>가 사라졌다.</p>
  <div class="kk">「포스터는 <b>여덟 조각</b>으로 찢어 캠퍼스 여덟 곳에 숨겨 두었다.<br>문제를 풀면 조각을 주지.<br>전부 맞추면 — 너에게 <b>가장 중요한 날짜</b>를 알게 될 거야.」<span>— K</span></div>
  <ul><li>🏫 장소에 들어가 <b>수상한 물건을 클릭</b>해 조사하세요.</li><li>🔐 단서로 문제를 풀어 자물쇠를 열면 <b>포스터 조각 1개</b>!</li><li>💡 막히면 「힌트」 — 단, 볼 때마다 <b>점수 -5점</b></li><li>⏱ 점수와 걸린 시간으로 <b>랭킹</b>이 매겨져요.</li></ul>
@@ -193,11 +197,12 @@ function drawInv(){const i=G.room,R=ROOMS[i],seen=G.seen[i]||{};const items=Obje
  inv.innerHTML=`<div class="invt">수첩</div>${[0,1,2,3].map(n=>{const it=items[n];return it?`<button class="slot f" data-a="reopen" data-k="${it[0]}" title="${it[1].t}"><span>${it[1].ic}</span><small>${it[1].t}</small></button>`:'<div class="slot"></div>'}).join('')}`}
 function final(){inv.innerHTML='';hud.innerHTML=hudHTML('학생회관 게시판');const c=FINAL.cork,l=FINAL.lock;
  view.innerHTML=`<div class="rv"><img class="scn" src="${FINAL.img}" alt=""><div class="vig soft"></div>
- <div class="fpz" style="left:${c[0]}%;top:${c[1]}%;width:${c[2]-c[0]}%;height:${c[3]-c[1]}%">${boardSVG(G.have,'fp',{bg:false})}</div>
+ <div class="fpz" style="left:${c[0]}%;top:${c[1]}%;width:${c[2]-c[0]}%;height:${c[3]-c[1]}%">${boardSVG(G.have,'fp',{bg:false})}<div class="fpr">${boardSVG([0,1,2,3,4,5,6,7],'fr',{bg:false,reveal:true})}</div></div><div class="flash"></div>
  <button class="hs lk" data-a="flock" style="left:${l[0]}%;top:${l[1]}%;width:${l[2]-l[0]}%;height:${l[3]-l[1]}%"></button>
- <div class="cap">포스터 조각을 게시판에 하나씩 붙이자… 포스터가 완성됐다! 아래 자물쇠에 마지막 쪽지가 걸려 있다.</div></div>`;
- $$('.fpz .bd > g').forEach((g,k)=>{g.style.opacity=0;g.animate([{opacity:0,transform:'translateY(-40px)'},{opacity:1,transform:'none'}],{duration:500,delay:300+k*220,fill:'forwards',easing:'cubic-bezier(.2,.8,.2,1)'});setTimeout(()=>SFX.tick(),300+k*220)});
- setTimeout(()=>{if(G.stage==='final'){$('.fpz')&&$('.fpz').classList.add('glow');zoom('🔐 자물쇠에 걸린 쪽지',note(`포스터가 완성되자 자물쇠에 걸린 쪽지가 보인다.<br><br><b>「포스터 속 2027학년도 1학기 국가장학금 1차 신청 마감일을 입력하라.<br>(월일 네 자리)」</b><div class="sig">— K</div>`),'flock')}},2600)}
+ <div class="cap" id="fcap">하얀 조각들을 게시판에 하나씩 맞춰 붙여 본다…</div></div>`;
+ $$('.fpz > .bd > g').forEach((g,k)=>{g.style.opacity=0;g.animate([{opacity:0,transform:'translateY(-40px)'},{opacity:1,transform:'none'}],{duration:500,delay:300+k*220,fill:'forwards',easing:'cubic-bezier(.2,.8,.2,1)'});setTimeout(()=>SFX.tick(),300+k*220)});
+ setTimeout(()=>{if(G.stage!=='final')return;const f=$('.fpz');f&&f.classList.add('rev','glow');const fl=$('.flash');fl&&fl.animate([{opacity:0},{opacity:.9,offset:.15},{opacity:0}],{duration:1400,easing:'ease-out'});SFX.win();const cp=$('#fcap');if(cp)cp.innerHTML='✨ 마지막 조각을 붙이는 순간 — 하얀 조각들 위로 <b>포스터</b>가 떠올랐다!'},2500);
+ setTimeout(()=>{if(G.stage==='final'){zoom('🔐 자물쇠에 걸린 쪽지',note(`포스터가 완성되자 자물쇠에 걸린 쪽지가 보인다.<br><br><b>「포스터 속 2027학년도 1학기 국가장학금 1차 신청 마감일을 입력하라.<br>(월일 네 자리)」</b><div class="sig">— K</div>`),'flock')}},5200)}
 
 /* ---------- 조사 / 확대 ---------- */
 function zoom(title,html,after){SFX.paper();ov.innerHTML=`<div class="dim" data-a="zclose"><div class="zm"><div class="zh"><b>${title}</b><button data-a="zclose">✕</button></div><div class="zb">${html}</div>${after?`<button class="btn gold zgo" data-a="${after}">자물쇠 열어 보기 →</button>`:''}</div></div>`;
@@ -230,7 +235,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(ov.innerHTML){ov.innerHTM
 
 /* ---------- 조각 획득 ---------- */
 function gotPiece(i){if(!G.have.includes(i))G.have.push(i);save();SFX.piece();const R=ROOMS[i];render();
- ov.innerHTML=`<div class="dim gp"><div class="rays"></div><div class="gpc"><small>PIECE ${G.have.length} / 8</small><h2>🧩 포스터 조각 획득!</h2><div class="pw">${pieceSVG(i,'gpx')}</div>
+ ov.innerHTML=`<div class="dim gp"><div class="rays"></div><div class="gpc"><small>PIECE ${G.have.length} / 8</small><h2>🧩 포스터 조각 획득!</h2><div class="pw">${pieceSVG(i,'gpx')}</div><p class="gpq">하얀 조각… 무슨 그림일까? 8조각을 모두 모으면 알 수 있어요.</p>
  <div class="kt"><b>✉ 조각 뒷면에 적힌 K의 메모</b>${R.tip}</div>
  <div class="gb">${G.have.length>=8?'<button class="btn gold" data-a="final">📌 게시판으로 — 포스터 맞추기</button>':'<button class="btn gold" data-a="map">🗺 다음 장소로</button><button class="btn" data-a="zclose">여기 더 둘러보기</button>'}</div></div></div>`;
  $('.pw').animate([{transform:'scale(.2) rotate(-200deg)',opacity:0},{transform:'scale(1.08) rotate(6deg)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:950,easing:'cubic-bezier(.2,.8,.2,1)'})}
@@ -245,7 +250,7 @@ function hintGo(){const i=G.room,R=ROOMS[i],lv=G.hl[i]||0;G.hl[i]=lv+1;G.hints++
 function finish(){G.done=true;G.stage='end';store.set(SAVE,{...G,rk:null});SFX.win();ambient(false);render()}
 function ending(){hud.innerHTML='';inv.innerHTML='';const s=score(),gr=s>=100?'S':s>=85?'A':s>=70?'B':'C';
  view.innerHTML=`<div class="endv"><div class="bgimg blur" style="background-image:url(img/board.jpg)"></div><div class="vig"></div>
- <div class="el">${boardSVG([0,1,2,3,4,5,6,7],'en',{bg:false})}</div>
+ <div class="el">${boardSVG([0,1,2,3,4,5,6,7],'en',{bg:false,reveal:true})}</div>
  <div class="er"><div class="esc">ESCAPE COMPLETE</div><div class="letter sm"><small>K의 마지막 쪽지</small><p>축하해! 찢어진 포스터를 전부 맞췄구나. 사실 포스터를 찢은 건 나, K야. 매년 <b>「마감 지났어요?」</b>라며 장학복지팀을 찾아오는 학생들이 너무 많아서… 이렇게라도 기억하게 하고 싶었어.</p>
  <div class="dd">2027학년도 1학기 국가장학금 1차 신청<b>2026. 11. 24.(화) 9시 ~ 2027. 1. 7.(목) 18시</b></div><span class="sig">— K (계명대학교 학생처 장학복지팀)</span></div>
  <div class="sc"><div><b>${gr}</b><small>등급</small></div><div><b>${s}</b><small>점수</small></div><div><b>${fmt(G.playS)}</b><small>탈출 시간</small></div><div><b>${G.hints}</b><small>힌트</small></div></div>
