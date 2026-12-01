@@ -1190,6 +1190,18 @@ svg.gl{flex:none;display:inline-block;vertical-align:middle}
 
 /* 카드 태그: 글자 중간 줄바꿈 금지, 넘치면 태그 단위로 줄바꿈 */
 .pst .tg{flex-wrap:wrap;row-gap:6px}.pst .tg span{white-space:nowrap;flex:none;word-break:keep-all}
+.pst.c3lock{cursor:not-allowed}
+.pst.c3lock .art,.pst.c3lock .tx{filter:grayscale(.85) brightness(.55)}
+.pst.c3lock .cont{display:none}
+.pst .soonv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(10,12,20,.45);backdrop-filter:blur(1.5px);color:#fff;z-index:3;pointer-events:none}
+.pst .soonv .c3k{font-size:34px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.pst .soonv b{font-size:21px;letter-spacing:2px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.pst .soonv small{font-size:12px;opacity:.85}
+.pst.shk{animation:soonShk .38s}
+@keyframes soonShk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#soonT{position:absolute;left:50%;bottom:34px;transform:translate(-50%,20px);opacity:0;background:rgba(17,24,39,.94);color:#fff;font-size:13px;line-height:1.5;text-align:center;padding:11px 16px;border-radius:14px;white-space:nowrap;z-index:50;pointer-events:none;transition:.25s}
+#soonT.on{animation:soonT 2.6s forwards}
+@keyframes soonT{0%{opacity:0;transform:translate(-50%,20px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
 </style>
 </head>
 <body>
@@ -3947,6 +3959,16 @@ const CARD5=`<button class="pst c5card" data-act="start5"><div class="art" style
 /* 「찢어진 포스터」는 전용 PC·가로 화면 페이지(/escape/)로 이동 */
 A.start5=()=>{location.href='escape/'};
 {const _rm=renderMenu;renderMenu=function(){_rm();const c=$('.pst[data-act=start5]');if(!c)return;const p=c.querySelector('.tx p');if(p)p.innerHTML='캠퍼스 8곳에 숨겨진 포스터 조각.<br>💻 PC·가로 화면 전용 방탈출!';const ct=c.querySelector('.cont');ct&&ct.remove()}}
+
+/* 선배의 폰 — 제작 중 잠금 (주소 끝에 ?dev=1 을 붙이면 제작용으로 열림) */
+{const DEV=/[?&]dev=1/.test(location.search);
+ if(!DEV){const _s3=A.start3;A.start3=()=>A.soon3();
+  A.soon3=()=>{vib&&vib([20,40,20]);const c=$('.pst.c3lock');if(c){c.classList.remove('shk');void c.offsetWidth;c.classList.add('shk')}
+   let t=$('#soonT');if(!t){t=document.createElement('div');t.id='soonT';(document.querySelector('.gm')||document.body).appendChild(t)}
+   t.innerHTML='🔒 「선배의 폰」은 지금 열심히 만드는 중이에요.<br>조금만 기다려 주세요!';t.classList.remove('on');void t.offsetWidth;t.classList.add('on')};
+  const _rm=renderMenu;renderMenu=function(){_rm();const c=$('.pst[data-act=start3]');if(!c||c.classList.contains('c3lock'))return;
+   c.classList.add('c3lock');c.dataset.act='soon3';const n=c.querySelector('.new');if(n)n.remove();
+   c.insertAdjacentHTML('beforeend','<div class="soonv"><div class="c3k">🔒</div><b>Coming Soon..</b><small>준비 중인 이야기예요</small></div>')}}}
 
 /* ===== v6: iOS 액션 시트는 텍스트만 — 앞머리 이모티콘 제거 ===== */
 const _asV6=actionSheet;
