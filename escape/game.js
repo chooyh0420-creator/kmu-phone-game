@@ -52,50 +52,52 @@ const tbl=rows=>`<table class="tb">${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`
 /* ---------- 장소 8곳 ---------- */
 const ROOMS=[
 {id:'gate',name:'정문 안내소',bld:'정문',photo:'kmu_gate',img:'img/gate.jpg',desc:'불이 켜진 채 아무도 없는 정문 안내소. 책상 위에 쪽지가 남아 있다.',
- hs:{win:[22,0,71,45],cctv:[81,5,97,27],note:[35,50,44.5,58],mug:[51,46,56.5,56],box:[72,66,89,96]},
+ hs:{win:[21,1,77,55],cctv:[84,5,99,31],note:[31,61,41.5,69],mug:[48.5,56,55.5,66],box:[82,73,97,98]},
  objs:{
   note:{t:'책상 위 쪽지',ic:'📝',z:()=>note(`<b>분실물 상자 비밀번호</b><br><small>세 자리 · 숫자는 모두 다름</small>${tbl([['8 1 7','하나는 숫자도 자리도 맞다'],['8 2 9','하나는 숫자도 자리도 맞다'],['5 6 8','하나는 맞지만 자리가 틀리다'],['0 7 3','하나는 맞지만 자리가 틀리다'],['3 1 4','맞는 숫자가 하나도 없다']])}<div class="sig">— K</div>`,'mm')},
   cctv:{t:'CCTV 모니터',ic:'📺',z:()=>`<div class="scr"><div class="cam">● REC · CAM 02 · 2026-11-27 21:04</div><p>후드티를 입은 사람이 <b>찢어진 포스터</b>를 둘둘 말아 들고 정문 쪽으로 지나간다.<br>얼굴은 보이지 않는다.</p><p class="k">화면 구석에 매직으로 적힌 글자 — <b>「K」</b></p></div>`},
-  win:{t:'창밖 — 정문',ic:'🪟',z:()=>photo('../img/kmu_gate.jpg','빗속의 정문 기둥. 밤 9시쯤, 누군가 종이 뭉치를 들고 캠퍼스 안쪽으로 뛰어갔다고 한다.')},
+  win:{t:'창밖 — 정문',ic:'🪟',z:()=>photo('../img/kmu_gate.jpg','빗속의 정문. 하얀 기둥 사이로 밤 9시쯤 누군가 종이 뭉치를 들고 캠퍼스 안쪽으로 뛰어갔다고 한다.')},
   mug:{t:'식은 커피',ic:'☕',z:()=>note('아직 반쯤 남은 커피. 컵 아래 깔린 영수증 뒷면에 낙서가 있다.<br><br><span class="hand">「 마감은 지키라고 있는 것 」</span>')},
   box:{t:'분실물 상자',lock:1}},
  lock:{type:'num',n:3,ans:'627',title:'분실물 상자',sub:'세 자리 숫자 자물쇠'},
  hints:['「3 1 4」에는 맞는 숫자가 없어요. 3·1·4를 먼저 지우고 시작하세요.','「0 7 3」에서 3은 없으니 0과 7 중 하나만 맞아요. 「8 1 7」과 함께 보면 7이 <b>마지막 자리</b>일 가능성이 커요.','정답은 <b>6 2 7</b> 이에요.'],
  tip:'국가장학금은 <b>반드시 학생 본인이 직접</b> 신청해야 해. 부모님이 대신 해줄 수 없어!'},
 {id:'meet',name:'행소관 3층 회의실',bld:'행소관',photo:'kmu_mainhall',img:'img/meet.jpg',desc:'회의가 끝난 회의실. 화이트보드에 조건이 빼곡하다.',
- hs:{board:[5,0,25,52],frame:[75.5,0,94.5,40],log:[36,65,62.5,81],safe:[87,61,97,89],win:[36,10,61,40]},
+ hs:{board:[0,5,21,57],win:[34,12,67,52],frame:[83,10,98,48],log:[35,70,63,83],safe:[86,60,99,85]},
  objs:{
   board:{t:'화이트보드',ic:'📋',z:()=>`<div class="wb"><b>포스터 조각을 숨긴 사람은 이 다섯 명 중 <u>정확히 두 명</u>이다.</b><ol><li>민준이 숨겼다면, 서연도 숨겼다.</li><li>지호와 하린 중 적어도 한 명은 숨기지 않았다.</li><li>서연과 도윤 중 정확히 한 명만 숨겼다.</li><li>하린이 숨기지 않았다면, 도윤도 숨기지 않았다.</li><li>지호가 숨겼다면, 민준도 숨겼다.</li><li>하린이 숨겼다면, 민준도 숨겼다.</li></ol></div>`},
   log:{t:'출입 기록부',ic:'📖',z:()=>note(`<b>회의실 출입 기록 · 11/27(금)</b>${tbl([['21:12','민준 (경영 3)'],['21:15','서연 (국문 2)'],['21:20','지호 (컴공 4)'],['21:31','하린 (시디 1)'],['21:40','도윤 (기계 2)']])}<small>※ 다섯 명 모두 21:50에 함께 나감</small>`,'lg')},
   frame:{t:'벽의 액자',ic:'🖼️',z:()=>photo('../img/kmu_mainhall.jpg','행소관 사진이 담긴 액자. 뒷면에 쪽지가 붙어 있다.<br><span class="hand">「두 사람을 정확히 지목하면 금고가 열린다. — K」</span>')},
-  win:{t:'창밖',ic:'🌙',z:()=>note('달빛 아래 캠퍼스가 조용하다.<br>창틀에 연필로 작게 적힌 글씨: <span class="hand">「⑥번 조건부터 보면 쉬워」</span>')},
+  win:{t:'창밖 — 행소관',ic:'🌙',z:()=>note('달빛 아래 행소관 종탑이 보인다.<br>창틀에 연필로 작게 적힌 글씨: <span class="hand">「⑥번 조건부터 보면 쉬워」</span>')},
   safe:{t:'회의실 금고',lock:1}},
  lock:{type:'pick',need:2,opts:['민준','서연','지호','하린','도윤'],ans:['민준','서연'],title:'회의실 금고',sub:'조각을 숨긴 두 사람을 지목하세요'},
  hints:['조건 ⑥부터 보세요. 하린이 숨겼다면 민준도 숨겼으니 이미 두 명이에요.','하린이 범인이면 하린+민준인데, ①에 따라 서연까지 세 명이 되어 모순! 하린은 범인이 아니에요. 그러면 ④에 따라…','정답은 <b>민준과 서연</b>이에요.'],
  tip:'신청하려면 <b>전자서명수단</b>(공동인증서·금융인증서·간편인증) 하나는 미리 준비해 둬.'},
 {id:'lib',name:'동산도서관 열람실',bld:'동산도서관',photo:'kmu_library',img:'img/lib.jpg',desc:'밤 10시의 열람실. 누군가 급하게 메모를 남기고 갔다.',
- hs:{memo:[49.5,45,56.5,53],desk:[8,64,26,75],win:[33,1,69,36],drawer:[82,72,89,92]},
+ hs:{memo:[47.5,62,56.5,69.5],desk:[13,60,25,68],win:[28,7,72,47],drawer:[89,72,98,86]},
  objs:{
   memo:{t:'열람석 위 메모',ic:'📝',z:()=>note(`<b>조각을 가져간 사람은 이 넷 중 한 명.<br>넷 중 <u>단 한 명만</u> 진실을 말했다.</b>${tbl([['가윤','“나는 안 가져갔어.”'],['나래','“다온이 가져갔어.”'],['다온','“라희가 가져갔어.”'],['라희','“다온은 거짓말을 하고 있어.”']])}`,'st')},
   desk:{t:'사서 데스크 배정표',ic:'📋',z:()=>note(`<b>오늘의 열람석 배정표</b>${tbl([['가윤','112번'],['나래','205번'],['다온','318번'],['라희','421번']])}<small>※ 마감 30분 전 반납 필수</small>`,'lg')},
-  win:{t:'창밖',ic:'🌲',z:()=>photo('../img/kmu_library.jpg','창밖으로 도서관 앞 소나무가 보인다. 서가 아래 서랍에 <b>세 자리 자물쇠</b>가 걸려 있다.')},
+  win:{t:'창밖 — 동산도서관 앞',ic:'🌲',z:()=>photo('../img/kmu_library.jpg','창밖으로 동산도서관 앞 둥근 소나무와 벽돌 광장이 보인다. 서가 아래 서랍에는 <b>세 자리 자물쇠</b>가 걸려 있다.')},
   drawer:{t:'서가 아래 서랍',lock:1}},
  lock:{type:'num',n:3,ans:'112',title:'서가 아래 서랍',sub:'가져간 사람의 열람석 번호'},
  hints:['라희의 말은 「다온의 말이 거짓」이라는 뜻이에요. 그러니 다온과 라희 중 <b>정확히 한 명</b>은 진실이에요.','진실을 말한 사람은 다온·라희 중 한 명뿐이니 가윤과 나래는 둘 다 거짓말쟁이예요. 가윤의 말이 거짓이라면…?','범인은 가윤, 정답은 <b>1 1 2</b> 예요.'],
  tip:'재학생은 <b>1차 신청이 원칙</b>이야. 2차 신청으로 받을 수 있는 건 재학 중 딱 2번뿐!'},
-{id:'class',name:'공과대학 강의실',bld:'공과대학',photo:'kmu_engcollege',img:'img/class.jpg',desc:'불 꺼진 강의실. 칠판에 숫자 퍼즐이 그려져 있다.',
- hs:{chalk:[22.5,13,77.5,43],podium:[44,60,56,68.5],laptop:[3,35,13,45],kit:[87,44.5,97.5,55]},
+{id:'class',name:'공과대학 강의실',bld:'공과대학',photo:'kmu_engcollege',img:'img/class.jpg',desc:'공과대학 강의실. 창밖으로 공대 건물이 보인다. 칠판에 숫자 퍼즐이 그려져 있다.',
+ hs:{chalk:[24,13,76,39.5],podium:[43,40,57,49],laptop:[18,40,25.5,48.5],kit:[62.5,49,75.5,59.5],win:[84,5,100,47]},
  objs:{
   chalk:{t:'칠판',ic:'🟩',z:sudoku},
   podium:{t:'교탁 위 쪽지',ic:'📝',z:()=>note(`<b>칠판 퍼즐 규칙</b><ol><li>가로줄, 세로줄, 굵은 선 2×2 칸마다 1~4가 <u>한 번씩</u>만 들어간다.</li><li><b>회색 칸</b>의 숫자를 왼쪽 위부터 오른쪽 아래로 읽으면 비밀번호.</li></ol><div class="sig">— K</div>`)},
+  win:{t:'창밖 — 공과대학',ic:'🏛️',z:()=>photo('../img/kmu_engcollege.jpg','창밖으로 산자락 아래 공과대학 건물이 보인다. 불 꺼진 강의실 창문들 사이로 이 방만 칠판이 밝다.')},
   laptop:{t:'노트북',ic:'💻',z:()=>`<div class="scr lt"><div class="cam">📅 과제 제출함</div><p>「공학수학 과제」 마감 <b>23:59</b><br>제출 시각 <b style="color:#f87171">00:01</b> → <b style="color:#f87171">미제출 처리</b></p><p class="k">메모장: <span class="hand">「마감은 1분만 지나도 끝. — K」</span></p></div>`},
   kit:{t:'실험 키트 상자',lock:1}},
  lock:{type:'num',n:4,ans:'1441',title:'실험 키트 상자',sub:'네 자리 숫자 자물쇠'},
  hints:['첫째 줄에는 이미 3과 4가 있으니 빈칸은 1과 2예요. 왼쪽 위 2×2 칸에 2가 있다는 점을 이용하세요.','첫째 줄은 <b>1 3 2 4</b>, 둘째 줄은 <b>2 4 1 3</b>이에요. 같은 방법으로 나머지도 채워 보세요.','대각선은 1 · 4 · 4 · 1. 정답은 <b>1 4 4 1</b> 이에요.'],
  tip:'2027년 1학기부터 학자금 지원구간이 10구간에서 <b>「가·나·다·라·마」 5구간</b>으로 바뀌어.'},
-{id:'art',name:'계명아트센터 연습실',bld:'계명아트센터',photo:'kmu_artcenter',img:'img/music.jpg',desc:'공연 연습이 끝난 연습실. 보면대 위에 악보가 놓여 있다.',
- hs:{piano:[17,44,51,52],score:[60.5,31,70.5,45],chart:[67.5,6.5,83.5,31],bench:[25,56,49.5,84]},
+{id:'art',name:'계명아트센터 연습실',bld:'계명아트센터',photo:'kmu_artcenter',img:'img/music.jpg',desc:'계명아트센터 연습실. 창밖으로 하얀 기둥 현관이 보인다. 보면대 위에 악보가 놓여 있다.',
+ hs:{win:[9,3,51,40],piano:[5,58,40,69],chart:[70,10,92,44],score:[84,37,99,55],bench:[21,71.5,46,82]},
  objs:{
+  win:{t:'창밖 — 계명아트센터',ic:'🎭',z:()=>photo('../img/kmu_artcenter.jpg','창밖으로 계명아트센터의 하얀 반원 기둥 현관이 보인다. 공연이 끝난 밤, 조명만 남아 있다.')},
   piano:{t:'피아노 건반',ic:'🎹',z:pianoKeys},
   score:{t:'보면대 위 악보',ic:'🎼',z:()=>staff([90,100,110,85],'K의 멜로디')},
   chart:{t:'벽의 계이름 표',ic:'🖼️',z:()=>staff([110,105,100,95,90,85,80],'계이름 표',['도','레','미','파','솔','라','시'])},
@@ -114,8 +116,8 @@ const ROOMS=[
  lock:{type:'num',n:4,ans:'4500',title:'식당 금고',sub:'🍙 + 🍜 × 2 − 🍢'},
  hints:['영수증 세 장을 모두 더하면 세 메뉴를 <b>두 번씩</b> 산 값이에요. 그러면 한 번씩 산 값은?','라면 2,500원 · 주먹밥 3,000원 · 어묵 3,500원. 그리고 <b>곱셈을 먼저</b> 계산하는 것 잊지 마세요!','3,000 + 2,500×2 − 3,500 = 4,500. 정답은 <b>4 5 0 0</b> 이에요.'],
  tip:'<b>마감이 지나면</b> 국가장학금 신청은 아예 불가능해. 꼭 기간 안에!'},
-{id:'adams',name:'아담스관 라운지',bld:'아담스관',photo:'kmu_adamscollege',img:null,desc:'조용한 라운지. 이 방엔 시계가 거울 속에만 보인다.',
- tmp:{mirror:[36,8,62,62],note:[14,58,32,82],win:[6,10,28,48],locker:[70,30,92,90]},
+{id:'adams',name:'아담스관 라운지',bld:'아담스관',photo:'kmu_adamscollege',img:'img/lounge.jpg',desc:'아담스관 라운지. 창밖으로 유리 계단탑이 빛난다. 이 방엔 시계가 거울 속에만 보인다.',
+ hs:{win:[3,5,29,78],mirror:[43,3,62,53],note:[48.5,66,58,75],locker:[79,20,99,85]},
  objs:{
   mirror:{t:'라운지의 거울',ic:'🪞',z:mirrorClock},
   note:{t:'소파 위 쪽지',ic:'📝',z:()=>note(`<b>이 방의 시계는 거울 속에만 있다.</b><br>보이는 대로 믿지 마라.<br><br>사물함 비밀번호 = <b>진짜 시각의 30분 뒤</b><br><small>(시시분분 네 자리 · 예: 9시 5분 → 0905)</small><div class="sig">— K</div>`)},
@@ -124,9 +126,10 @@ const ROOMS=[
  lock:{type:'num',n:4,ans:'0740',title:'사물함 B-07',sub:'시 시 · 분 분',sep:2,sepc:':'},
  hints:['거울에 비친 시계는 <b>좌우가 뒤집혀</b> 보여요. 바늘이 가리키는 방향도 반대예요.','거울 속 4시 50분은 실제로 <b>7시 10분</b>이에요. (12:00 − 4:50)','7시 10분의 30분 뒤 = 7시 40분. 정답은 <b>0 7 4 0</b> 이에요.'],
  tip:'헷갈리는 건 <b>한국장학재단 상담센터 1599-2000</b>에 물어보면 돼.'},
-{id:'club',name:'동아리방',bld:'학생회관',photo:'kmu_ivy',img:null,desc:'불 켜진 동아리방. 컴퓨터가 잠겨 있다.',
- tmp:{frame:[64,8,92,46],kb:[14,62,44,82],pc:[14,14,52,56]},
+{id:'club',name:'동아리방',bld:'학생회관',photo:'kmu_ivy',img:'img/club.jpg',desc:'불 켜진 동아리방. 창밖으로 담쟁이 건물이 보인다. 컴퓨터가 잠겨 있다.',
+ hs:{win:[3,2,24,52],frame:[74,11,95,40],pc:[30,38,53,64],kb:[28,66,52,74]},
  objs:{
+  win:{t:'창밖 — 담쟁이 건물',ic:'🌿',z:()=>photo('../img/kmu_ivy.jpg','창밖으로 담쟁이로 뒤덮인 빨간 벽돌 건물이 보인다. 동아리방 창문 너머의 익숙한 풍경.')},
   frame:{t:'벽의 액자',ic:'🖼️',z:()=>photo('../img/kmu_haetae.jpg','액자 아래 이름표: <b>「우리 학교 수호신」</b><br>성서캠퍼스를 지키는 돌 조각상이다.')},
   kb:{t:'키보드',ic:'⌨️',z:keyboard},
   pc:{t:'동아리 PC',lock:1}},
@@ -153,7 +156,7 @@ function render(){ov.innerHTML='';const s=G.stage;stage.dataset.s=s;
 function hudHTML(place){return `<div class="hl"><span class="chip pl">📍 ${place}</span><span class="chip">🧩 <b>${G.have.length}</b> / 8</span><span class="chip">⏱ <b id="tm">${fmt(G.playS)}</b></span><span class="chip">⭐ ${score()}점</span></div>
  <div class="hr">${G.stage==='room'?'<button class="hb" data-a="hint">💡 힌트</button>':''}${G.stage!=='map'?'<button class="hb" data-a="map">🗺 캠퍼스</button>':''}<button class="hb ic" data-a="mute">${MUTE?'🔇':'🔊'}</button><button class="hb ic" data-a="quit">⏏</button></div>`}
 function title(){hud.innerHTML='';inv.innerHTML='';const s=store.get(SAVE),can=s&&!s.done&&(s.have.length||Object.keys(s.seen||{}).length);
- view.innerHTML=`<div class="ttl"><div class="bgimg" style="background-image:url(img/gate.jpg)"></div><div class="rain"></div><div class="vig"></div>
+ view.innerHTML=`<div class="ttl"><div class="bgimg" style="background-image:url(img/title.jpg)"></div><div class="rain"></div><div class="vig"></div>
  <div class="tc"><small>KEIMYUNG UNIVERSITY · CAMPUS ESCAPE</small><h1>찢어진 포스터</h1><p>캠퍼스 여덟 곳에 숨겨진 포스터 조각을 찾아라</p>
  <div class="tb2">${can?`<button class="btn gold" data-a="cont">▶ 이어하기 <span>🧩 ${s.have.length}/8 · ${fmt(s.playS)}</span></button><button class="btn" data-a="new">처음부터</button>`:`<button class="btn gold" data-a="new">▶ 시작하기</button>`}<button class="btn" data-a="rank">🏆 랭킹</button></div>
  <div class="tf">🎧 소리를 켜고 플레이하면 더 몰입돼요 · 가로 화면 권장</div></div>
@@ -165,7 +168,7 @@ function story(){ov.innerHTML=`<div class="dim st"><div class="letter"><small>�
 function map(){inv.innerHTML='';hud.innerHTML=hudHTML('계명대 성서캠퍼스');const n=G.have.length;
  view.innerHTML=`<div class="mapv"><div class="bgimg blur" style="background-image:url(img/gate.jpg)"></div><div class="vig"></div>
  <div class="mh"><h2>어디부터 조사할까요?</h2><p>순서는 자유예요. 조각 8개를 모두 모으면 학생회관 게시판이 열려요.</p></div>
- <div class="mg">${ROOMS.map((R,i)=>{const ok=G.have.includes(i),sn=Object.keys(G.seen[i]||{}).length;return `<button class="loc ${ok?'ok':''}" data-a="room" data-i="${i}"><div class="ph" style="background-image:url(${R.img||'../img/'+R.photo+'.jpg'})"></div><div class="sh"></div><span class="tag">${ok?'🧩 조각 획득':sn?'🔍 조사 중':'미조사'}</span><div class="tx"><small>${R.bld}</small><b>${R.name}</b></div>${ok?'<div class="okm">✓</div>':''}</button>`}).join('')}</div>
+ <div class="mg">${ROOMS.map((R,i)=>{const ok=G.have.includes(i),sn=Object.keys(G.seen[i]||{}).length;return `<button class="loc ${ok?'ok':''}" data-a="room" data-i="${i}"><div class="ph" style="background-image:url(../img/${R.photo}.jpg)"></div><div class="sh"></div><span class="tag">${ok?'🧩 조각 획득':sn?'🔍 조사 중':'미조사'}</span><div class="tx"><small>${R.bld}</small><b>${R.name}</b></div>${ok?'<div class="okm">✓</div>':''}</button>`}).join('')}</div>
  <button class="locf ${n>=8?'on':''}" data-a="${n>=8?'final':'finalLock'}"><div class="ph" style="background-image:url(img/board.jpg)"></div><div class="sh"></div><div class="tx"><small>FINAL</small><b>📌 학생회관 게시판</b><span>${n>=8?'조각이 모두 모였어요! 포스터를 맞추러 가요':`조각 ${8-n}개를 더 모아야 열려요`}</span></div></button>
  <div class="mpz">${boardSVG(G.have,'mp')}<span>모은 조각</span></div></div>`}
 function room(){const i=G.room,R=ROOMS[i],ok=G.have.includes(i),seen=G.seen[i]||{};hud.innerHTML=hudHTML(R.name);
