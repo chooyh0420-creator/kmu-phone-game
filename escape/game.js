@@ -184,17 +184,17 @@ function map(){inv.innerHTML='';hud.innerHTML=hudHTML('계명대 성서캠퍼스
 function room(){const i=G.room,R=ROOMS[i],ok=G.have.includes(i),seen=G.seen[i]||{};hud.innerHTML=hudHTML(R.name);
  const H=R.img?R.hs:R.tmp;
  view.innerHTML=`<div class="rv ${R.img?'':'tmpv'}">${R.img?`<img class="scn" src="${R.img}" alt="">`:`<div class="bgimg blur" style="background-image:url(../img/${R.photo}.jpg)"></div><div class="tmpbn">임시 장면 · 실제 장면 이미지는 준비 중이에요</div>`}<div class="vig soft"></div>
- ${Object.entries(H).map(([k,r])=>{const o=R.objs[k];const lockDone=o.lock&&ok;return `<button class="hs ${seen[k]||lockDone?'seen':''} ${o.lock?'lk':''} ${R.img?'':'card'}" data-a="obj" data-k="${k}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]-r[0]}%;height:${r[3]-r[1]}%">${R.img?'':`<span class="ci">${o.lock?'🔒':o.ic}</span><span class="cl">${o.t}</span>`}<i class="spk"></i></button>`}).join('')}
+ ${Object.entries(H).map(([k,r])=>{const o=R.objs[k];const lockDone=o.lock&&ok;return `<button class="hs ${seen[k]||lockDone?'seen':''} ${o.lock?'lk':''} ${R.img?'':'card'}" data-a="obj" data-k="${k}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2]-r[0]}%;height:${r[3]-r[1]}%">${R.img?'':`<span class="ci">${o.lock?'🔒':o.ic}</span><span class="cl">${o.t}</span>`}</button>`}).join('')}
  ${ok?'<div class="done">🧩 이곳의 조각을 찾았어요 — 다른 장소로 가 보세요</div>':''}
  <div class="cap" id="cap">${R.desc}</div></div>`;
  drawInv();setTimeout(()=>{const c=$('#cap');c&&c.classList.add('fade')},4200);
- if(!G.tut){G.tut=true;save();setTimeout(()=>toast('💡 반짝이는 곳이나 수상한 물건을 <b>클릭</b>해 조사하세요. 찾은 단서는 오른쪽 <b>수첩</b>에 모여요.',5200),700)}}
+ if(!G.tut){G.tut=true;save();setTimeout(()=>toast('🔍 표시는 따로 없어요. 장면 속 수상한 물건을 <b>직접 하나씩 클릭</b>해 조사하세요. 찾은 단서는 오른쪽 <b>수첩</b>에 모여요.',5600),700)}}
 function drawInv(){const i=G.room,R=ROOMS[i],seen=G.seen[i]||{};const items=Object.entries(R.objs).filter(([k,o])=>seen[k]&&!o.lock);
  inv.innerHTML=`<div class="invt">수첩</div>${[0,1,2,3].map(n=>{const it=items[n];return it?`<button class="slot f" data-a="reopen" data-k="${it[0]}" title="${it[1].t}"><span>${it[1].ic}</span><small>${it[1].t}</small></button>`:'<div class="slot"></div>'}).join('')}`}
 function final(){inv.innerHTML='';hud.innerHTML=hudHTML('학생회관 게시판');const c=FINAL.cork,l=FINAL.lock;
  view.innerHTML=`<div class="rv"><img class="scn" src="${FINAL.img}" alt=""><div class="vig soft"></div>
  <div class="fpz" style="left:${c[0]}%;top:${c[1]}%;width:${c[2]-c[0]}%;height:${c[3]-c[1]}%">${boardSVG(G.have,'fp',{bg:false})}</div>
- <button class="hs lk" data-a="flock" style="left:${l[0]}%;top:${l[1]}%;width:${l[2]-l[0]}%;height:${l[3]-l[1]}%"><i class="spk"></i></button>
+ <button class="hs lk" data-a="flock" style="left:${l[0]}%;top:${l[1]}%;width:${l[2]-l[0]}%;height:${l[3]-l[1]}%"></button>
  <div class="cap">포스터 조각을 게시판에 하나씩 붙이자… 포스터가 완성됐다! 아래 자물쇠에 마지막 쪽지가 걸려 있다.</div></div>`;
  $$('.fpz .bd > g').forEach((g,k)=>{g.style.opacity=0;g.animate([{opacity:0,transform:'translateY(-40px)'},{opacity:1,transform:'none'}],{duration:500,delay:300+k*220,fill:'forwards',easing:'cubic-bezier(.2,.8,.2,1)'});setTimeout(()=>SFX.tick(),300+k*220)});
  setTimeout(()=>{if(G.stage==='final'){$('.fpz')&&$('.fpz').classList.add('glow');zoom('🔐 자물쇠에 걸린 쪽지',note(`포스터가 완성되자 자물쇠에 걸린 쪽지가 보인다.<br><br><b>「포스터 속 2027학년도 1학기 국가장학금 1차 신청 마감일을 입력하라.<br>(월일 네 자리)」</b><div class="sig">— K</div>`),'flock')}},2600)}
