@@ -23,6 +23,9 @@ export async function onRequestPost({ request, env }) {
   const low = name.toLowerCase().replace(/\s/g, '');
   if (BAD.some(w => low.includes(w))) return json({ ok: false, err: 'badword' }, 400);
   if (!(score >= 0 && score <= 100 && sec >= G.minSec && sec <= 14400 && bat >= 0 && bat <= G.maxBat && clues >= 0 && clues <= G.maxClues)) return json({ ok: false, err: 'range' }, 400);
+  // 같은 기기(IP)에서 1분 안에 다시 등록하는 도배 방지
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  if (ip) { const tk = `ip:${key}:${ip}`; if (await env.RANK.get(tk)) return json({ ok: false, err: 'slow' }, 429); await env.RANK.put(tk, '1', { expirationTtl: 60 }); }
   const e = { id: crypto.randomUUID().slice(0, 8), name, score, sec, bat, clues, ts: Date.now() };
   const l = sortL([...(await load(env, key)), e]).slice(0, KEEP);
   await env.RANK.put(key, JSON.stringify(l));

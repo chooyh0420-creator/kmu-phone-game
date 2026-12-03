@@ -6,7 +6,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 /* ---------- 화면 맞추기 (1600×900 무대) ---------- */
 const stage=$('#stage');let SC=1;
-function fit(){const w=innerWidth,h=innerHeight;SC=Math.min(w/1600,h/900);stage.style.transform=`translate(-50%,-50%) scale(${SC})`;
+function fit(){const vp=document.getElementById('vp'),w=(vp&&vp.clientWidth)||innerWidth,h=(vp&&vp.clientHeight)||innerHeight;SC=Math.min(w/1600,h/900);stage.style.transform=`translate(-50%,-50%) scale(${SC})`;
  $('#rot').classList.toggle('on',h>w*1.05&&!window._rotOk)}
 addEventListener('resize',fit);fit();
 $('#rotGo').onclick=()=>{window._rotOk=1;fit()};

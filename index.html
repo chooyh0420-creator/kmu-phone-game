@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <title>계명인의 폰</title>
+<meta name="description" content="남겨진 폰 속 단서로 풀어 보는 국가장학금 추리 게임 — 「02:17」 · 「찢어진 포스터」">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website"><meta property="og:site_name" content="계명인의 폰">
+<meta property="og:title" content="계명인의 폰"><meta property="og:description" content="남겨진 폰 속 단서로 풀어 보는 국가장학금 추리 게임 — 「02:17」 · 「찢어진 포스터」">
+<meta property="og:image" content="https://kmu-phone-game.pages.dev/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://kmu-phone-game.pages.dev/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
+
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--blue:#007AFF;--red:#FF3B30;--green:#34C759;--gray:#8E8E93;--sep:rgba(60,60,67,.18);--bg2:#F2F2F7;
@@ -3971,6 +3979,28 @@ A.start5=()=>{location.href='escape/'};
   const _rm=renderMenu;renderMenu=function(){_rm();const c=$('.pst[data-act=start3]');if(!c||c.classList.contains('c3lock'))return;
    c.classList.add('c3lock');c.dataset.act='soon3';const n=c.querySelector('.new');if(n)n.remove();
    c.insertAdjacentHTML('beforeend','<div class="soonv"><div class="c3k">🔒</div><b>Coming Soon..</b><small>준비 중인 이야기예요</small></div>')}}}
+
+/* 운영자 페이지 — 사진 출처는 누구나, 정답표는 운영자 확인 후에만 */
+{const AH='6b0e55106ea5f75678f0081e9b9d24ba22d2813fa561c58812893d20e0ca45a1';let ADM=false;try{ADM=sessionStorage.getItem('kmu_adm')==='1'}catch(e){}
+ async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+ const row=(a,b)=>`<tr><td>${a}</td><td><b>${b}</b></td></tr>`;
+ renderAdmin=function(){
+  const credit=`<div class="lbl" style="font-size:15px;color:#fff;margin-top:22px">📷 사진·이미지 출처</div>
+  <p style="font-size:12.5px;line-height:1.8">계명대학교 캠퍼스 사진 — Wikimedia Commons<br>${Object.entries(WM).map(([k,v])=>`· ${v[0]} (${v[1]})`).filter((x,i,a)=>a.indexOf(x)===i).join('<br>')}<br><br>「찢어진 포스터」 장면 — Canva AI 생성 이미지 (성서캠퍼스 사진 참고)<br>그 밖의 사진 — Unsplash (무료 라이선스)<br>국가장학금 포스터 — 교육부·한국장학재단</p>`;
+  const ans=ADM?`<div class="lbl" style="font-size:15px;color:#fff">🔑 정답표 <small style="color:#8e8e93;font-weight:400">(학생에게 보여주지 마세요)</small></div>
+  <table class="adm"><tr><th colspan="2">「02:17」</th></tr>${row('잠금화면','1031')}${row('잠긴 메모','0217')}${row('가려진 항목','0107')}</table>
+  <table class="adm"><tr><th colspan="2">「찢어진 포스터」</th></tr>${row('① 정문 안내소','627')}${row('② 행소관 회의실','민준 + 서연')}${row('③ 동산도서관','112')}${row('④ 공과대학 강의실','1441')}${row('⑤ 계명아트센터 연습실','4382')}${row('⑥ 공과대학 라운지 매점','4500')}${row('⑦ 동영관 라운지','0740')}${row('⑧ 동아리방','GNXNXL')}${row('🏁 게시판 (마지막)','0107')}</table>
+  <table class="adm"><tr><th colspan="2">「선배의 폰」 (제작 중·잠금)</th></tr>${row('잠금화면','7246')}${row('제작용 주소','사이트주소/?dev=1')}</table>
+  <button class="gbtn s" data-act="admOut">🔒 운영자 확인 해제</button>`
+  :`<p style="font-size:14px;line-height:1.7">게임 정답표는 운영자만 볼 수 있어요.</p>
+  <div style="display:flex;gap:8px;margin:10px 0 4px"><input id="admPin" type="password" inputmode="text" autocomplete="off" placeholder="운영자 암호" style="flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid #3a3a3c;background:#1c1c1e;color:#fff;font-size:15px"><button class="gbtn" style="width:auto;margin:0;padding:0 18px" data-act="admIn">확인</button></div>
+  <p id="admMsg" style="font-size:12.5px;color:#ff6b6b;min-height:18px"></p>`;
+  scr.innerHTML=`<div class="layer gm">${SB(true)}<div class="scroll"><div class="story"><div class="cs">ADMIN</div><h1>⚙️ 운영자 페이지</h1>${ans}${credit}<button class="gbtn s" data-act="menu">돌아가기</button></div></div></div>`;
+  const i=$('#admPin');i&&i.addEventListener('keydown',e=>{if(e.key==='Enter')A.admIn()})};
+ A.admIn=async()=>{const i=$('#admPin');if(!i)return;let ok=false;try{ok=(await sha(i.value.trim()))===AH}catch(e){}
+  if(ok){ADM=true;try{sessionStorage.setItem('kmu_adm','1')}catch(e){}SFX.play('unlock');renderAdmin()}
+  else{SFX.play('error');i.value='';const m=$('#admMsg');if(m)m.textContent='암호가 맞지 않아요.'}};
+ A.admOut=()=>{ADM=false;try{sessionStorage.removeItem('kmu_adm')}catch(e){}renderAdmin()};}
 
 /* ===== v6: iOS 액션 시트는 텍스트만 — 앞머리 이모티콘 제거 ===== */
 const _asV6=actionSheet;
